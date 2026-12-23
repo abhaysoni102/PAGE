@@ -1,0 +1,17 @@
+{
+  "name": "PAGE — Plan and Act for Global Elevation",
+  "short_name": "PAGE",
+  "description": "Deadlines, strategy, plans and execution in one local-first workspace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8e8e5",
+  "theme_color": "#16181d",
+  "orientation": "any",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

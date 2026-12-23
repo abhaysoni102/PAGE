@@ -1,0 +1,60 @@
+# Builds PAGE and publishes it to GitHub Pages on every push to main.
+#
+# One-time setup in your repository:
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#
+# The site is served from https://<user>.github.io/<repo>/, so PAGE_BASE below
+# must be "/<repo>/". If you use a custom domain or the repo is named
+# <user>.github.io, change it to "/".
+
+name: Deploy PAGE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish rather than cancelling it mid-publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          # Must match how Pages serves the site. See the note above.
+          PAGE_BASE: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

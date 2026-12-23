@@ -1,0 +1,56 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+
+h1 { font-size: var(--t-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+h2 { font-size: var(--t-head); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+h3 { font-size: var(--t-lead); font-weight: 600; letter-spacing: -0.01em; }
+
+a { color: var(--signal-action); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* Every interactive element gets a visible focus ring; none of them lose it. */
+:focus-visible {
+  outline: 2px solid var(--signal-action);
+  outline-offset: 1px;
+}
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* Figures read as instruments: tabular so columns of numbers align, and
+   tightened because large numerals set loose look accidental. */
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  font-feature-settings: 'tnum' 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+::selection { background: var(--signal-action); color: var(--signal-action-ink); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border: 3px solid var(--canvas); }

@@ -1,0 +1,122 @@
+/*
+ * PAGE — design tokens.
+ *
+ * Direction: the drafting sheet and the instrument panel. Structure is drawn
+ * with hairline rules on a strict grid rather than with cards and shadows —
+ * there are no shadows anywhere in this stylesheet, and corner radius never
+ * exceeds 2px. The reference is the Bauhaus idiom this tool's owner lives a
+ * few streets from in Weimar: geometry, grid, function before ornament.
+ *
+ * The governing colour rule: colour appears only where attention is needed.
+ * A deadline on pace gets no colour at all. Amber means watch, crimson means
+ * behind, blue is reserved for things you can click. Nothing is tinted for
+ * decoration, which means a coloured pixel anywhere on screen is information.
+ *
+ * Chart steps are chosen per mode, not flipped, and each trio passes the
+ * lightness-band, chroma, CVD-separation, normal-vision and contrast checks
+ * against its own surface.
+ */
+
+:root {
+  /* Surfaces — cool neutrals. Deliberately not a warm cream. */
+  --canvas: #e8e8e5;
+  --panel: #ffffff;
+  --panel-sunk: #f1f1ee;
+
+  /* Ink */
+  --ink: #15161a;
+  --ink-2: #55585f;
+  --ink-3: #80848c;
+
+  /* Rules — the primary structural device */
+  --rule: #d4d4d0;
+  --rule-strong: #b4b4af;
+
+  /* Signal. Absence of colour means "nothing to report". */
+  --signal-action: #2b4ea8;
+  --signal-action-ink: #ffffff;
+  --signal-watch: #b08420;
+  --signal-behind: #ad2d4a;
+
+  /* Chart steps, light surface (#ffffff) */
+  --chart-1: #2b4ea8;
+  --chart-2: #b08420;
+  --chart-3: #ad2d4a;
+  --chart-muted: #9a9ea6;
+
+  /* Sequential ramp, single hue, light to dark */
+  --ramp-0: #eceef3;
+  --ramp-1: #c3cde6;
+  --ramp-2: #8fa5d4;
+  --ramp-3: #5476bd;
+  --ramp-4: #2b4ea8;
+
+  /* Grid and rhythm. A 4px base keeps every edge on the same lattice. */
+  --u: 4px;
+  --gap: 16px;
+  --pad: 20px;
+  --rail: 196px;
+  --measure: 68ch;
+
+  --radius: 2px;
+
+  /* Type. One geometric-leaning sans throughout; a serif only for the
+     wisdom passage, which is the single place the app speaks in a
+     different voice. */
+  --font-ui: ui-sans-serif, "Inter", "Helvetica Neue", "Segoe UI", Roboto,
+    system-ui, -apple-system, sans-serif;
+  --font-passage: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+
+  /* Scale — a tight fourth-ish progression, decisive rather than gradual. */
+  --t-micro: 11px;
+  --t-small: 12.5px;
+  --t-body: 14px;
+  --t-lead: 16px;
+  --t-head: 21px;
+  --t-display: 30px;
+  --t-metric: 40px;
+
+  --speed: 110ms;
+}
+
+:root[data-theme='dark'] {
+  --canvas: #0e0f12;
+  --panel: #17181c;
+  --panel-sunk: #121317;
+
+  --ink: #eceded;
+  --ink-2: #9aa0a8;
+  --ink-3: #70757d;
+
+  --rule: #26282e;
+  --rule-strong: #3a3d45;
+
+  --signal-action: #6188dd;
+  --signal-action-ink: #0e0f12;
+  --signal-watch: #c0982f;
+  --signal-behind: #d65070;
+
+  /* Chart steps, dark surface (#17181c) — selected for this surface, not
+     derived from the light ones. */
+  --chart-1: #6188dd;
+  --chart-2: #c0982f;
+  --chart-3: #d65070;
+  --chart-muted: #6b7079;
+
+  --ramp-0: #1d2026;
+  --ramp-1: #28364f;
+  --ramp-2: #35507f;
+  --ramp-3: #466cad;
+  --ramp-4: #6188dd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --speed: 0ms; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

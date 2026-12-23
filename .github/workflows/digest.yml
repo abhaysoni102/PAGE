@@ -1,0 +1,58 @@
+# OPTIONAL — a genuinely scheduled email digest.
+#
+# Read this before enabling it. PAGE keeps your data in your browser, and this
+# workflow runs on GitHub's servers, so it can only see what you put in the
+# repository. To use it you must export your data from Settings and commit it
+# to data/page-data.json, which means your deadlines and reviews live in the
+# repo. Use a PRIVATE repository if you enable this, or do not enable it.
+#
+# The alternative, which needs none of this: export the .ics from the Calendar
+# page and let your calendar app remind you. That is the recommended route.
+#
+# Setup:
+#   1. Export from Settings (no passphrase) and commit as data/page-data.json
+#   2. Add repository secrets: MAIL_SERVER, MAIL_PORT, MAIL_USERNAME,
+#      MAIL_PASSWORD, MAIL_TO
+#   3. Uncomment the `schedule` block below
+
+name: PAGE digest
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '0 6 * * 1-5'   # 06:00 UTC, weekdays
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the digest
+        id: digest
+        run: |
+          if [ ! -f data/page-data.json ]; then
+            echo "No data/page-data.json committed — nothing to summarise."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node scripts/digest.mjs data/page-data.json > digest.txt
+          {
+            echo 'body<<DIGEST_EOF'
+            cat digest.txt
+            echo 'DIGEST_EOF'
+          } >> "$GITHUB_OUTPUT"
+          echo "subject=$(head -n 1 digest.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Send it
+        if: steps.digest.outputs.skip != 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.MAIL_SERVER }}
+          server_port: ${{ secrets.MAIL_PORT }}
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: ${{ steps.digest.outputs.subject }}
+          to: ${{ secrets.MAIL_TO }}
+          from: PAGE
+          body: ${{ steps.digest.outputs.body }}
